@@ -18,15 +18,16 @@ Installable PWA built with SvelteKit 3 (Svelte 5 runes, strict TypeScript) in SP
 
 ```sh
 npm install
-npm run dev     # dev server (needs .env.development.local, see .env.example)
+npm run dev     # dev server (needs .env, see .env.example)
 npm run check   # type check
 npm run lint    # prettier + eslint
 npm run format  # prettier --write
-npm run build   # production build into build/ (needs PUBLIC_* vars in the environment)
+npm run build   # production build into build/
 ```
 
-For local development, point the app at the local Supabase stack: copy `.env.example`
-to `.env.development.local` and fill the `PUBLIC_*` values from `supabase status`.
+For local development, copy `.env.example` to `.env` and fill the `PUBLIC_*` values
+from `supabase status`, so the app talks to the local Supabase stack.
+In CI the same variables come from repository variables and point at the hosted project.
 
 ## Deployment
 
