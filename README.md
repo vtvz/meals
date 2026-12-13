@@ -93,3 +93,7 @@ Migration `lock_down_public_schema` makes every new object in `public` closed by
 
 For each new table, explicitly `grant` the privileges the API roles need **and** write RLS policies.
 Without both, the table is unreachable through the Data API.
+
+Public sign-ups are disabled (locally via `auth.enable_signup` in `supabase/config.jsonc`,
+on the hosted project in the dashboard). Users are created manually: Studio →
+Authentication → Users → Add user, with "Auto Confirm User".
