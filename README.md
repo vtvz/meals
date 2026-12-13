@@ -15,6 +15,8 @@ Installable PWA built with SvelteKit 3 (Svelte 5 runes, strict TypeScript) in SP
 - Production is served under `/meals` (`paths.base` in `vite.config.ts`), dev from `/`.
 - Config lives in `vite.config.ts` (SvelteKit 3 has no `svelte.config.js`).
 - Public env vars are declared in `src/env.ts` and imported from `$app/env/public`.
+- Styling: Tailwind CSS 4 with the `forms` plugin (`src/routes/layout.css`, loaded in the root layout);
+  no component `<style>` blocks. `prettier-plugin-tailwindcss` sorts class names.
 
 ```sh
 npm install
