@@ -2,19 +2,49 @@
 
 Sub-project of [vtvz.me](https://vtvz.me), served at <https://vtvz.me/meals/>.
 
+## App
+
+Installable PWA built with SvelteKit 3 (Svelte 5 runes, strict TypeScript) in SPA mode:
+
+- `@sveltejs/adapter-static` emits plain files into `build/`; `404.html` is the SPA fallback,
+  so GitHub Pages boots the app on any deep link. The home page is prerendered as `index.html`.
+- `ssr = false`: all Supabase calls run in the browser as the signed-in user, so RLS decides access.
+- `@vite-pwa/sveltekit` generates the manifest and a service worker that precaches the app shell
+  (works offline); `src/lib/ReloadPrompt.svelte` offers reload when a new version is deployed.
+- Icons are generated at build time from `static/icon.svg` (`pwa-assets.config.ts`).
+- Production is served under `/meals` (`paths.base` in `vite.config.ts`), dev from `/`.
+- Config lives in `vite.config.ts` (SvelteKit 3 has no `svelte.config.js`).
+- Public env vars are declared in `src/env.ts` and imported from `$app/env/public`.
+
+```sh
+npm install
+npm run dev     # dev server (needs .env.development.local, see .env.example)
+npm run check   # type check
+npm run lint    # prettier + eslint
+npm run format  # prettier --write
+npm run build   # production build into build/ (needs PUBLIC_* vars in the environment)
+```
+
+For local development, point the app at the local Supabase stack: copy `.env.example`
+to `.env.development.local` and fill the `PUBLIC_*` values from `supabase status`.
+
 ## Deployment
 
-GitHub Pages is deployed via GitHub Actions (`.github/workflows/pages.yml`) on every push to `master`.
-The contents of the `site/` directory are published as-is.
+`.github/workflows/pages.yml` runs on every push to `master`:
 
-Before the site is deployed, the `migrate` job applies pending Supabase migrations
-(`supabase db push`). If it fails, the site is not deployed. It needs:
+1. `build`: `npm ci`, type check, lint, build, upload `build/` as the Pages artifact;
+2. `migrate` (in parallel): applies pending Supabase migrations (`supabase db push`);
+3. `deploy`: publishes to GitHub Pages only if both succeeded.
 
-| Name                    | Kind     | Value                                 |
-| ----------------------- | -------- | ------------------------------------- |
-| `SUPABASE_PROJECT_REF`  | variable | Supabase project ref                  |
-| `SUPABASE_ACCESS_TOKEN` | secret   | Supabase personal access token        |
-| `SUPABASE_DB_PASSWORD`  | secret   | database password (same as in `.env`) |
+Repository settings it needs:
+
+| Name                              | Kind     | Value                                 |
+| --------------------------------- | -------- | ------------------------------------- |
+| `SUPABASE_PROJECT_REF`            | variable | Supabase project ref                  |
+| `PUBLIC_SUPABASE_URL`             | variable | Supabase API URL                      |
+| `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | variable | Supabase publishable (public) key     |
+| `SUPABASE_ACCESS_TOKEN`           | secret   | Supabase personal access token        |
+| `SUPABASE_DB_PASSWORD`            | secret   | database password (same as in `.env`) |
 
 The custom domain comes from the user site repo `vtvz/vtvz.github.io`, so this repo needs no `CNAME` file.
 
