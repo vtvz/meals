@@ -18,6 +18,15 @@ Installable PWA built with SvelteKit 3 (Svelte 5 runes, strict TypeScript) in SP
 - Styling: Tailwind CSS 4 with the `forms` plugin (`src/routes/layout.css`, loaded in the root layout);
   no component `<style>` blocks. `prettier-plugin-tailwindcss` sorts class names.
 
+### State management
+
+- **Shared app state** lives in rune-based classes in `src/lib/state/*.svelte.ts`
+  (`$state` / `$derived` fields plus action methods), exported as one instance.
+  A shared instance is safe because the app is client-only. Example: `auth.svelte.ts`
+  (session, `user`, `isLoggedIn`, `login()`, `logout()`), started once in the root layout.
+- **Components** read state and call actions; they never call `supabase.auth` directly.
+- **Local UI state** (form inputs, a submitting flag) stays in the component.
+
 ```sh
 npm install
 npm run dev     # dev server (needs .env, see .env.example)

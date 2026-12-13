@@ -1,46 +1,29 @@
 <script lang="ts">
-  import type { Session } from '@supabase/supabase-js';
-  import { onMount } from 'svelte';
-  import { supabase } from '#lib/supabase.js';
+  import { auth } from '#lib/state/auth.svelte.js';
 
-  let session = $state<Session | null>(null);
-  let loading = $state(true);
-  let submitting = $state(false);
-  let errorMessage = $state('');
-
+  // Local form state only; the session lives in the shared auth state.
   let email = $state('');
   let password = $state('');
-
-  onMount(() => {
-    // Fires INITIAL_SESSION right away (restored from localStorage), then on every login/logout.
-    const { data } = supabase.auth.onAuthStateChange((_event, newSession) => {
-      session = newSession;
-      loading = false;
-    });
-
-    return () => data.subscription.unsubscribe();
-  });
+  let submitting = $state(false);
+  let errorMessage = $state('');
 
   async function login(event: SubmitEvent) {
     event.preventDefault();
     submitting = true;
     errorMessage = '';
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const error = await auth.login(email, password);
 
     submitting = false;
     if (error) {
-      errorMessage = error.message;
+      errorMessage = error;
       return;
     }
     password = '';
   }
 
   async function logout() {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      errorMessage = error.message;
-    }
+    errorMessage = (await auth.logout()) ?? '';
   }
 </script>
 
@@ -52,11 +35,11 @@
   <div class="w-full max-w-sm rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
     <h1 class="mb-6 text-2xl font-semibold text-slate-900">Meals</h1>
 
-    {#if loading}
+    {#if !auth.ready}
       <p class="text-slate-500">Loading…</p>
-    {:else if session}
+    {:else if auth.user}
       <p class="mb-6 text-slate-700">
-        Welcome, <span class="font-medium text-slate-900">{session.user.email}</span>!
+        Welcome, <span class="font-medium text-slate-900">{auth.user.email}</span>!
       </p>
       <button
         onclick={logout}
