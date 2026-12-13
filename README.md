@@ -29,6 +29,16 @@ For local development, copy `.env.example` to `.env` and fill the `PUBLIC_*` val
 from `supabase status`, so the app talks to the local Supabase stack.
 In CI the same variables come from repository variables and point at the hosted project.
 
+### Git hooks
+
+[Lefthook](https://lefthook.dev) runs on `pre-commit` (`lefthook.yml`): prettier and `eslint --fix`
+on staged files (fixes are re-staged), then `npm run check` when code changed.
+Lefthook is not an npm dependency; install it on your machine, then once per clone:
+
+```sh
+lefthook install
+```
+
 ## Deployment
 
 `.github/workflows/pages.yml` runs on every push to `master`:

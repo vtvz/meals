@@ -1,0 +1,19 @@
+# Git hooks: https://lefthook.dev
+# Install once per clone: `lefthook install`
+
+pre-commit:
+  # Sequential on purpose: prettier and eslint --fix touch the same files.
+  jobs:
+    - name: prettier
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+
+    - name: eslint
+      run: npx eslint --fix {staged_files}
+      glob: '*.{js,ts,svelte}'
+      stage_fixed: true
+
+    - name: typecheck
+      # svelte-check works on the whole project, so it only runs when code changes.
+      run: npm run check
+      glob: '*.{js,ts,svelte}'
