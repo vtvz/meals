@@ -18,12 +18,36 @@ Installable PWA built with SvelteKit 3 (Svelte 5 runes, strict TypeScript) in SP
 - Styling: Tailwind CSS 4 with the `forms` plugin (`src/routes/layout.css`, loaded in the root layout);
   no component `<style>` blocks. `prettier-plugin-tailwindcss` sorts class names.
 
+### Screens
+
+The UI is in Russian. The root layout shows the login form until the user signs in,
+then the header (household switcher, family page, logout) and the page.
+
+| Route                | Screen                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| `/`                  | categories; "Изменить" mode adds, renames, reorders, deletes                               |
+| `/category/[id]`     | dishes, never cooked first, quick "cooked today"; paused dishes are hidden behind a toggle |
+| `/category/[id]/new` | new dish with this category preselected                                                    |
+| `/dish/[id]`         | notes, mark cooked on a picked date, history, pause, delete                                |
+| `/dish/[id]/edit`    | edit title, notes, categories                                                              |
+| `/family`            | received invites; household name, members, invites (owner); leave (guest)                  |
+
 ### State management
 
 - **Shared app state** lives in rune-based classes in `src/lib/state/*.svelte.ts`
   (`$state` / `$derived` fields plus action methods), exported as one instance.
   A shared instance is safe because the app is client-only. Example: `auth.svelte.ts`
   (session, `user`, `isLoggedIn`, `login()`, `logout()`), started once in the root layout.
+  - `family.svelte.ts`: households of the user, the open one (remembered in `localStorage`),
+    members and invites.
+  - `catalog.svelte.ts`: categories and dishes of the open household, loaded whole and filtered
+    in the browser; actions reload the data after a change.
+  - The root layout loads `family` on login and `catalog` whenever the open household changes,
+    and renders pages only once the catalog is ready.
+- Data actions return an error message or `null`; pages show it.
+- Database types are generated into `src/lib/database.types.ts` with `npm run db:types`
+  (from the local stack); rerun it after every migration. Aliases live in `src/lib/types.ts`.
+- Shared Tailwind utilities (`btn-*`, `input`, `card`, `error-text`) are defined in `layout.css`.
 - **Components** read state and call actions; they never call `supabase.auth` directly.
 - **Local UI state** (form inputs, a submitting flag) stays in the component.
 
@@ -34,6 +58,7 @@ npm run check   # type check
 npm run lint    # prettier + eslint
 npm run format  # prettier --write
 npm run build   # production build into build/
+npm run db:types  # regenerate database types from the local Supabase stack
 ```
 
 For local development, copy `.env.example` to `.env` and fill the `PUBLIC_*` values
@@ -114,6 +139,28 @@ Migration `lock_down_public_schema` makes every new object in `public` closed by
 
 For each new table, explicitly `grant` the privileges the API roles need **and** write RLS policies.
 Without both, the table is unreachable through the Data API.
+
+### Data model
+
+Migrations `households` → `household_invites` → `categories` → `dishes` → `cook_events`:
+
+- **`households`** (families): every user owns exactly one (`owner_id` is unique). It is created
+  by a trigger on `auth.users` (`create_own_household()`); a trigger on `households`
+  then adds the default categories (`create_default_categories()`).
+- **`household_members`**: the owner is a member too. The owner invites existing users by email
+  (`household_invites`); an invited user accepts with `accept_invite()` and becomes a guest,
+  keeping their own household. The owner removes guests; a guest can leave; the owner cannot.
+- All members manage the household's content: **`categories`**, **`dishes`**
+  (`paused_at` set = paused, hidden from lists), **`dish_categories`** (many-to-many)
+  and **`cook_events`** (full cooking history, one row per cooked day).
+- A category with dishes cannot be deleted: the `dish_categories` FK has no cascade
+  and is deferred to commit, so deleting a whole household still cascades.
+- Views (`security_invoker`): `dishes_with_stats` adds `last_cooked_on`, `times_cooked`, `category_ids`;
+  `categories_with_counts` adds `dish_count`. Dish lists are sorted by `last_cooked_on asc nulls first`,
+  so never-cooked dishes come first.
+- RPC: `save_dish()` creates or updates a dish with its categories atomically and requires at least one;
+  `my_invites()` and `household_members_list()` expose the emails the client cannot read from `auth.users`.
+- Access is checked by `is_household_member()` / `is_household_owner()` (security definer helpers used in policies).
 
 Public sign-ups are disabled (locally via `auth.enable_signup` in `supabase/config.jsonc`,
 on the hosted project in the dashboard). Users are created manually: Studio →

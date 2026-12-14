@@ -29,3 +29,6 @@ vite.config.ts.timestamp-*
 # Supabase
 supabase/.temp/
 supabase/.branches/
+
+# Playwright MCP snapshots and screenshots
+.playwright-mcp/
