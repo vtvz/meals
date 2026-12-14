@@ -13,6 +13,9 @@ Installable PWA built with SvelteKit 3 (Svelte 5 runes, strict TypeScript) in SP
   (works offline); `src/lib/ReloadPrompt.svelte` offers reload when a new version is deployed.
 - Icons are generated at build time from `static/icon.svg` (`pwa-assets.config.ts`).
 - Production is served under `/meals` (`paths.base` in `vite.config.ts`), dev from `/`.
+- Other projects share the `vtvz.me` origin, each with its own Supabase project, so this app keeps
+  to its path: the service worker and manifest are scoped to `/meals/`, and `localStorage` keys
+  are prefixed with `meals.` (including the Supabase session, `storageKey: 'meals.auth'`).
 - Config lives in `vite.config.ts` (SvelteKit 3 has no `svelte.config.js`).
 - Public env vars are declared in `src/env.ts` and imported from `$app/env/public`.
 - Styling: Tailwind CSS 4 with the `forms` plugin (`src/routes/layout.css`, loaded in the root layout);
