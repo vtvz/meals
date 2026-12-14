@@ -2,6 +2,7 @@
   import { resolve } from '$app/paths';
   import { catalog } from '#lib/state/catalog.svelte.js';
   import { family } from '#lib/state/family.svelte.js';
+  import ChevronRight from '#lib/components/ChevronRight.svelte';
   import type { Category } from '#lib/types.js';
 
   let editing = $state(false);
@@ -116,7 +117,10 @@
           class="flex flex-1 items-center justify-between gap-3 text-slate-800 hover:text-emerald-800"
         >
           <span class="font-medium">{category.name}</span>
-          <span class="text-sm text-slate-400">{activeDishCount(category.id)}</span>
+          <span class="flex items-center gap-1 text-sm text-slate-400">
+            {activeDishCount(category.id)}
+            <ChevronRight />
+          </span>
         </a>
       {/if}
     </li>

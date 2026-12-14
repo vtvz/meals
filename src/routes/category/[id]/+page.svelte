@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import { catalog } from '#lib/state/catalog.svelte.js';
   import { formatRelativeDay, today } from '#lib/dates.js';
+  import ChevronRight from '#lib/components/ChevronRight.svelte';
   import type { Dish } from '#lib/types.js';
 
   const categoryId = $derived(page.params.id ?? '');
@@ -27,8 +28,12 @@
 </svelte:head>
 
 {#snippet dishRow(dish: Dish)}
-  <li class="flex items-center gap-3 px-4 py-3">
-    <a href={resolve('/dish/[id]', { id: dish.id })} class="min-w-0 flex-1 hover:text-emerald-800">
+  <!-- The link stretches over the whole row (after:inset-0); the button sits above it. -->
+  <li class="relative flex items-center gap-3 px-4 py-3 hover:bg-slate-50">
+    <a
+      href={resolve('/dish/[id]', { id: dish.id })}
+      class="min-w-0 flex-1 after:absolute after:inset-0"
+    >
       <span class="block truncate font-medium text-slate-800">{dish.title}</span>
       <span class="text-sm text-slate-500">
         {dish.last_cooked_on ? formatRelativeDay(dish.last_cooked_on) : 'ещё не готовили'}
@@ -40,7 +45,7 @@
       {:else}
         <button
           type="button"
-          class="btn-secondary btn-small"
+          class="relative btn-secondary btn-small"
           disabled={markingDishId !== null}
           onclick={() => markCookedToday(dish)}
         >
@@ -48,6 +53,7 @@
         </button>
       {/if}
     {/if}
+    <ChevronRight />
   </li>
 {/snippet}
 
