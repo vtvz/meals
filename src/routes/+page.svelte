@@ -49,7 +49,7 @@
 </script>
 
 <svelte:head>
-  <title>Категории · Meals</title>
+  <title>Категории · Mealoop</title>
 </svelte:head>
 
 {#if family.receivedInvites.length > 0}

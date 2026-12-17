@@ -4,9 +4,9 @@ import adapter from '@sveltejs/adapter-static';
 import { withPwa } from '@vite-pwa/sveltekit';
 import { defineConfig } from 'vite';
 
-// Served from https://vtvz.me/meals/ in production, from the root in dev.
+// Served from https://vtvz.me/mealoop/ in production (the repo name), from the root in dev.
 const isDev = process.argv.includes('dev');
-const basePath = isDev ? '' : '/meals';
+const basePath = isDev ? '' : '/mealoop';
 const scope = `${basePath}/`;
 
 // GitHub Pages serves 404.html for unknown paths, which boots the SPA on any deep link.
@@ -33,8 +33,8 @@ export default defineConfig({
         base: scope,
         pwaAssets: { config: true },
         manifest: {
-          name: 'Meals',
-          short_name: 'Meals',
+          name: 'Mealoop',
+          short_name: 'Mealoop',
           start_url: scope,
           scope,
           display: 'standalone',

@@ -2,7 +2,7 @@ import { supabase } from '#lib/supabase.js';
 import { auth } from '#lib/state/auth.svelte.js';
 import type { Household, Member, ReceivedInvite, SentInvite } from '#lib/types.js';
 
-const CURRENT_HOUSEHOLD_KEY = 'meals.currentHouseholdId';
+const CURRENT_HOUSEHOLD_KEY = 'mealoop.currentHouseholdId';
 
 // Households (families) the user belongs to, the one currently open,
 // its members and invites. Every user owns exactly one household and can be

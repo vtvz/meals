@@ -8,5 +8,5 @@ import type { Database } from '#lib/database.types.js';
 export const supabase = createClient<Database>(
   PUBLIC_SUPABASE_URL,
   PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-  { auth: { storageKey: 'meals.auth' } }
+  { auth: { storageKey: 'mealoop.auth' } }
 );

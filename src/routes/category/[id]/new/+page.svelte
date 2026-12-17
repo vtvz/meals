@@ -21,7 +21,7 @@
 </script>
 
 <svelte:head>
-  <title>Новое блюдо · Meals</title>
+  <title>Новое блюдо · Mealoop</title>
 </svelte:head>
 
 {#if !category}

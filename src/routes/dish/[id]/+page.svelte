@@ -70,7 +70,7 @@
 </script>
 
 <svelte:head>
-  <title>{dish?.title ?? 'Блюдо'} · Meals</title>
+  <title>{dish?.title ?? 'Блюдо'} · Mealoop</title>
 </svelte:head>
 
 {#if !dish}

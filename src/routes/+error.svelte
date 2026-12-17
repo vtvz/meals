@@ -9,7 +9,7 @@
 </script>
 
 <svelte:head>
-  <title>{title} · Meals</title>
+  <title>{title} · Mealoop</title>
 </svelte:head>
 
 <div class="mx-auto max-w-sm card p-8 text-center">

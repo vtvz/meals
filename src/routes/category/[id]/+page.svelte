@@ -24,7 +24,7 @@
 </script>
 
 <svelte:head>
-  <title>{category?.name ?? 'Категория'} · Meals</title>
+  <title>{category?.name ?? 'Категория'} · Mealoop</title>
 </svelte:head>
 
 {#snippet dishRow(dish: Dish)}

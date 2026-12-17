@@ -1,6 +1,6 @@
-# meals
+# mealoop
 
-Sub-project of [vtvz.me](https://vtvz.me), served at <https://vtvz.me/meals/>.
+Sub-project of [vtvz.me](https://vtvz.me), served at <https://vtvz.me/mealoop/>.
 
 ## App
 
@@ -12,10 +12,10 @@ Installable PWA built with SvelteKit 3 (Svelte 5 runes, strict TypeScript) in SP
 - `@vite-pwa/sveltekit` generates the manifest and a service worker that precaches the app shell
   (works offline); `src/lib/ReloadPrompt.svelte` offers reload when a new version is deployed.
 - Icons are generated at build time from `static/icon.svg` (`pwa-assets.config.ts`).
-- Production is served under `/meals` (`paths.base` in `vite.config.ts`), dev from `/`.
+- Production is served under `/mealoop`, the repository name (`paths.base` in `vite.config.ts`), dev from `/`.
 - Other projects share the `vtvz.me` origin, each with its own Supabase project, so this app keeps
-  to its path: the service worker and manifest are scoped to `/meals/`, and `localStorage` keys
-  are prefixed with `meals.` (including the Supabase session, `storageKey: 'meals.auth'`).
+  to its path: the service worker and manifest are scoped to `/mealoop/`, and `localStorage` keys
+  are prefixed with `mealoop.` (including the Supabase session, `storageKey: 'mealoop.auth'`).
 - Config lives in `vite.config.ts` (SvelteKit 3 has no `svelte.config.js`).
 - Public env vars are declared in `src/env.ts` and imported from `$app/env/public`.
 - Styling: Tailwind CSS 4 with the `forms` plugin (`src/routes/layout.css`, loaded in the root layout);

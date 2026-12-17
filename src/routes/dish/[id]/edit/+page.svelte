@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head>
-  <title>Изменить блюдо · Meals</title>
+  <title>Изменить блюдо · Mealoop</title>
 </svelte:head>
 
 {#if !dish}

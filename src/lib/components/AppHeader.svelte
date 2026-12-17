@@ -18,7 +18,7 @@
 
 <header class="border-b border-slate-200 bg-white">
   <div class="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
-    <a href={resolve('/')} class="text-lg font-semibold text-emerald-800">Meals</a>
+    <a href={resolve('/')} class="text-lg font-semibold text-emerald-800">Mealoop</a>
 
     {#if family.households.length > 1}
       <select

@@ -24,12 +24,12 @@
 </script>
 
 <svelte:head>
-  <title>Вход · Meals</title>
+  <title>Вход · Mealoop</title>
 </svelte:head>
 
 <main class="flex min-h-dvh items-center justify-center bg-slate-50 px-4">
   <div class="w-full max-w-sm rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
-    <h1 class="mb-6 text-2xl font-semibold text-slate-900">Meals</h1>
+    <h1 class="mb-6 text-2xl font-semibold text-slate-900">Mealoop</h1>
 
     <form onsubmit={login} class="flex flex-col gap-4">
       <label class="flex flex-col gap-1 text-sm font-medium text-slate-700">

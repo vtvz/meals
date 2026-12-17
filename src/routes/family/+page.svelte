@@ -63,7 +63,7 @@
 </script>
 
 <svelte:head>
-  <title>Семья · Meals</title>
+  <title>Семья · Mealoop</title>
 </svelte:head>
 
 <h1 class="mb-4 text-2xl font-semibold text-slate-900">Семья</h1>
